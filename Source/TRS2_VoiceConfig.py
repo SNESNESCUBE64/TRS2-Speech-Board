@@ -45,7 +45,7 @@ class VoiceSettings:
     dipsw6 = digitalio.DigitalInOut(board.GP6)
     dipsw7 = digitalio.DigitalInOut(board.GP7)
     
-    muted = False
+    extendedVoices = False
     startupSound = 0
     expEnable = False
     speechSet = 0
@@ -62,12 +62,8 @@ class VoiceSettings:
         self.dipsw7.direction = digitalio.Direction.INPUT
         
     def readDipSwitches(self):
-        self.muted = not self.dipsw0.value
+        self.extendedVoices = not self.dipsw0.value
         self.speechSet = (not self.dipsw1.value) * 2 + (not self.dipsw2.value)
         self.startupSound = (not self.dipsw3.value) * 2 + (not self.dipsw4.value)
         self.engineTroubleDelay = ENGINE_TROUBLE_DELAY[(not self.dipsw5.value) * 2 + (not self.dipsw6.value)]
         self.expEnable = not self.dipsw7.value
-    
-
-
-    

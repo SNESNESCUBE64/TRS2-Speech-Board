@@ -3,7 +3,7 @@ import TRS2_VoiceConfig
 import TRS2_VoiceDriver
 
 MODULE_MAJOR_REVISION = 1
-MODULE_MINOR_REVISION = 0
+MODULE_MINOR_REVISION = 1
 
 def selfTest(soundDatabus, exp, voiceSettings, voiceDriver, testButton):
     while not testButton.value:
@@ -26,7 +26,7 @@ def selfTest(soundDatabus, exp, voiceSettings, voiceDriver, testButton):
     dipSwitchValue += voiceSettings.dipsw6.value * 64
     dipSwitchValue += voiceSettings.dipsw7.value * 128   
     print("Dip Switches: " + str(bin(dipSwitchValue)))
-    print("Muted: " + str(voiceSettings.muted))
+    print("Extended Voices: " + str(voiceSettings.extendedVoices))
     print("Speech Set: " + str(voiceSettings.speechSet))
     print("Startup Sound Enable: " + str(voiceSettings.startupSound))
     print("Engine Trouble Sound Delay Setting: " + str(voiceSettings.engineTroubleDelay))
@@ -35,9 +35,12 @@ def selfTest(soundDatabus, exp, voiceSettings, voiceDriver, testButton):
     #play back all audio
     print("Playing all samples..." ) 
     testVoiceSequence = [1,4,5,6,15,3,16]
+    if voiceSettings.extendedVoices:
+        testVoiceSequence = [1,2,3,4,5,6,7,8,9,10,11,12]
+        
     endEarly = False
     for testVoiceID in testVoiceSequence:
-        voiceDriver.playVoice(testVoiceID)
+        voiceDriver.playVoice(testVoiceID, voiceSettings.extendedVoices)
         #End the test early if the button is pressed
         while voiceDriver.voice.playing and not endEarly:
             if not testButton.value:

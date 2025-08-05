@@ -26,6 +26,12 @@ SPEECH_SET = ["Trouble.mp3",
               "Charlie.mp3",
               "Bravo.mp3",
               "Alpha.mp3",
+              "Foxtrot.mp3",
+              "Echo.mp3",
+              "Delta.mp3",
+              "India.mp3",
+              "Hotel.mp3",
+              "Golf.mp3",
               "UseCaution.mp3",
               "Complete.mp3",
               "EngineTrouble.mp3"]
@@ -43,8 +49,8 @@ class VoiceDriver:
     currentFile  = open((BASE_PATH + "Set" + str(voiceSet) + "/" + SPEECH_SET[0]), "rb")
     decoder = audiomp3.MP3Decoder(currentFile)
         
-    def playVoice(self, voiceID):
-        speechSampleID = processSpeechID(voiceID, self.voiceSet)
+    def playVoice(self, voiceID, extended):
+        speechSampleID = processSpeechID(voiceID, self.voiceSet, extended)
         if speechSampleID != -1:
             self.currentFile.close()
             self.currentFile = open((BASE_PATH + "Set" + str(self.voiceSet) + "/" + SPEECH_SET[speechSampleID]), "rb")
@@ -58,23 +64,50 @@ class VoiceDriver:
             self.decoder.file = self.currentFile
             self.voice.play(self.decoder) 
 
-def processSpeechID(status, speechSet):
+def processSpeechID(status, speechSet, extended):
     sampleID = -1
-    
-    if(status == GAME_START):
-        sampleID = 0
-    elif(status == WAVE_1_CHARLIE or status == WAVE_2_CHARLIE or status == WAVE_3_CHARLIE):
-        sampleID = 1
-    elif(status == WAVE_1_BRAVO or status == WAVE_2_BRAVO or status == WAVE_3_BRAVO):
-        sampleID = 2
-    elif(status == WAVE_1_ALPHA or status == WAVE_2_ALPHA or status == WAVE_3_ALPHA):
-        sampleID = 3
-    elif(status == WAVE_1_CAUTION or status == WAVE_2_CAUTION  or status == WAVE_3_CAUTION):
-        sampleID = 4
-    elif(status == WAVE_COMPLETE):
-        sampleID = 5
-    elif(status == ENGINE_TROUBLE):
-        sampleID = 6
+    if(extended):
+        if(status == GAME_START):
+            sampleID = 0
+        elif(status == WAVE_1_CHARLIE):
+            sampleID = 1
+        elif(status == WAVE_2_CHARLIE):
+            sampleID = 4
+        elif(status == WAVE_3_CHARLIE):
+            sampleID = 7
+        elif(status == WAVE_1_BRAVO):
+            sampleID = 2
+        elif(status == WAVE_2_BRAVO):
+            sampleID = 5
+        elif(status == WAVE_3_BRAVO):
+            sampleID = 8
+        elif(status == WAVE_1_ALPHA):
+            sampleID = 3
+        elif(status == WAVE_2_ALPHA):
+            sampleID = 6
+        elif(status == WAVE_3_ALPHA):
+            sampleID = 9
+        elif(status == WAVE_1_CAUTION or status == WAVE_2_CAUTION  or status == WAVE_3_CAUTION):
+            sampleID = 10
+        elif(status == WAVE_COMPLETE):
+            sampleID = 11
+        elif(status == ENGINE_TROUBLE):
+            sampleID = 12
+    else:
+        if(status == GAME_START):
+            sampleID = 0
+        elif(status == WAVE_1_CHARLIE or status == WAVE_2_CHARLIE or status == WAVE_3_CHARLIE):
+            sampleID = 1
+        elif(status == WAVE_1_BRAVO or status == WAVE_2_BRAVO or status == WAVE_3_BRAVO):
+            sampleID = 2
+        elif(status == WAVE_1_ALPHA or status == WAVE_2_ALPHA or status == WAVE_3_ALPHA):
+            sampleID = 3
+        elif(status == WAVE_1_CAUTION or status == WAVE_2_CAUTION  or status == WAVE_3_CAUTION):
+            sampleID = 10
+        elif(status == WAVE_COMPLETE):
+            sampleID = 11
+        elif(status == ENGINE_TROUBLE):
+            sampleID = 12
     
     return sampleID
 

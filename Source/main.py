@@ -35,13 +35,6 @@ exp.init(voiceSettings.expEnable)
 soundDatabus.updateVoiceState()
 lastVoiceState = soundDatabus.voiceState
 
-#In case for some reason the user doesn't want the audio boad to play
-while voiceSettings.muted:
-    if not testButton.value:
-        TRS2_TestMode.selfTest(soundDatabus, exp, voiceSettings, voiceDriver, testButton)
-        while not testButton.value:
-            pass
-
 #Play the startup sound if 
 if voiceSettings.startupSound > 0:
     led.value = True
@@ -81,7 +74,7 @@ while True:
                 pass
             led.value = True
             soundDatabus.ack.value = False
-            voiceDriver.playVoice(soundDatabus.voiceState)
+            voiceDriver.playVoice(soundDatabus.voiceState, voiceSettings.extendedVoices)
             lastVoiceState = soundDatabus.voiceState
     
     #Check if there is an engine trouble status       
@@ -93,7 +86,7 @@ while True:
             if soundDatabus.engineTroubleState:          
                 led.value = True
                 soundDatabus.ack.value = False
-                voiceDriver.playVoice(16)
+                voiceDriver.playVoice(16, voiceSettings.extendedVoices)
                 engineTroubleCounter += 1
         
         #If the engine trouble voice played, increment the delay counter

@@ -3,8 +3,15 @@ This is a mod for adding speech to TRS2 Arcade PCBs. These do not natively suppo
 
 [Demo Video](https://www.youtube.com/watch?v=-4g9nGpEcIQ)
 
+## What's new?
+### Release 1.1
+Extended Speech! Radarscope has 3 waves, each with 4 different checkpoints (Charlie, Bravo, Alpha, and Use Caution). Well, the knowledge of which wave is which exists, so why not try to utilize that. As such, there is now "Delta, Echo, Foxtrot, Golf, Hotel, and India. These will be played depending on the wave. This replease the "mute" dipswitch option with "Extended Voices". This addes the additional lines.
+
+### Release 1.0
+Initial Release
+
 ## Installation Instructions
-Coming Soon
+[Installation Instructional Vided](https://youtu.be/8o_55nDMGbg)
 
 ## Controls and Adjustments
 There are two buttons, volume adjustment, and a set of 8 dip switches. 
