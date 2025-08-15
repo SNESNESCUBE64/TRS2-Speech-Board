@@ -21,6 +21,7 @@ WAVE_3_BRAVO = 13
 WAVE_3_ALPHA = 14
 WAVE_3_CAUTION = 15
 ENGINE_TROUBLE = 16
+WAVE_3_COMPLETE = 17
 
 SPEECH_SET = ["Trouble.mp3",
               "Charlie.mp3",
@@ -34,7 +35,8 @@ SPEECH_SET = ["Trouble.mp3",
               "Golf.mp3",
               "UseCaution.mp3",
               "Complete.mp3",
-              "EngineTrouble.mp3"]
+              "EngineTrouble.mp3",
+              "Wish.mp3"]
 
 STARTUP_SET = ["SayItLowStartup.mp3",
                "SayItHighStartup.mp3",
@@ -89,10 +91,12 @@ def processSpeechID(status, speechSet, extended):
             sampleID = 9
         elif(status == WAVE_1_CAUTION or status == WAVE_2_CAUTION  or status == WAVE_3_CAUTION):
             sampleID = 10
-        elif(status == WAVE_COMPLETE):
+        elif(status == WAVE_COMPLETE):          
             sampleID = 11
         elif(status == ENGINE_TROUBLE):
             sampleID = 12
+        elif(status == WAVE_3_COMPLETE):
+            sampleID = 13
     else:
         if(status == GAME_START):
             sampleID = 0

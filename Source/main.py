@@ -75,6 +75,15 @@ while True:
             led.value = True
             soundDatabus.ack.value = False
             voiceDriver.playVoice(soundDatabus.voiceState, voiceSettings.extendedVoices)
+            #If this is the last wave clear before the loop, play the "wish you..." line
+            if lastVoiceState == 15 and soundDatabus.voiceState == 3:
+                while voiceDriver.voice.playing:
+                    pass
+                led.value = False
+                time.sleep(1.75)
+                led.value = True
+                voiceDriver.playVoice(17, voiceSettings.extendedVoices)
+                
             lastVoiceState = soundDatabus.voiceState
     
     #Check if there is an engine trouble status       
