@@ -8,6 +8,11 @@ Proper written installation instructions coming soon.
 
 [Video Tutorial](https://youtu.be/8o_55nDMGbg?si=-cQZ4i4qdC0Jirtd)
 
+## Tested Versions of CircuitPython
+This project relies on the CircuitPython libraries provided. This hardware has been tested with the following versions:
+- 9.2.4
+- 10.1.4
+
 ## Controls and Adjustments
 There are two buttons, volume adjustment, and a set of 8 dip switches. 
 
